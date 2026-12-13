@@ -57,6 +57,32 @@ Lynk recognises the orders it created in Shopify itself. When Shopify sends them
 
 The **Relay** page in the menu is a different feature: it forwards each new order's data to a URL of your own application (**Relay Destinations**). It's usually used by stores with their own system and a developer.
 
+<span id="new-version-rules"></span>
+
+## In the new version: the relay rules for Shopify
+
+*This describes the new version of the app, coming soon.*
+
+In the new version, the rules for relaying to Shopify are under **Marketplaces** > **Skroutz** (or **Shopflix**), on the **Rules** tab. Each rule is a card. For now, relay applies only two settings:
+
+- whether relay is on or off;
+- in the **Which orders** card, which customers are relayed: **Individuals and businesses**, **Individuals only (B2C)** or **Businesses only (B2B)**.
+
+You change and save these as usual.
+
+The other settings are not applied yet, so the app shows them as **Soon** and doesn't let you change them:
+
+| Card or setting | What you see |
+|---|---|
+| **Location in Shopify** | The card is marked **Soon** and doesn't open |
+| **Tags & note** | The card is marked **Soon** and doesn't open |
+| **Customer in Shopify** | The card is marked **Soon** and doesn't open |
+| **Product matching** | The card is marked **Soon** and doesn't open |
+| **Prices & commissions** | The card is marked **Soon** and doesn't open |
+| **Only after you accept it in Skroutz** (or **in Shopflix**), inside the **Which orders** card | The switch is disabled |
+
+If you had saved values in these settings, **they are not lost**. The cards still show them, but until each setting becomes available they don't affect the orders created in Shopify.
+
 ## If something goes wrong
 
 **The card says no relay platforms are connected**: connect Shopify or OpenCart first.
