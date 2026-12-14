@@ -66,6 +66,7 @@ export default defineConfig({
 								section('Ξεκινώντας', 'Getting started', 'insights/getting-started'),
 								section('Κανάλια', 'Channels', 'insights/channels'),
 								section('Softone ERP', 'Softone ERP', 'insights/softone'),
+								section('Ροές', 'Flows', 'insights/flows/softone'),
 								section('Κέρδη & κόστη', 'Profit & costs', 'insights/profit-costs'),
 								section('Παραγγελίες', 'Orders', 'insights/orders'),
 								section('Αυτοματισμοί', 'Automations', 'insights/automations'),

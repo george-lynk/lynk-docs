@@ -7,6 +7,22 @@ The changes in Lynk Insights that matter to you, newest first. Each version is s
 **New**, **Improvements** and **Fixes**. Updates apply automatically; you don't need to do
 anything unless the note says so.
 
+## Version 2.0.0 · D Month YYYY
+
+### New
+
+- Softone: every flow to Softone now has a **Queue** tab. You see which orders are waiting,
+  sending or failed, with the cause and its fix. The account owner can try an order again or remove
+  it, and with **Send pending** can send every pending order since the Live start, after seeing a
+  preview and typing how many there are. An order you remove does not come back into the queue
+  automatically.
+- Softone: **Softone request and response** shows what Flows sent and what Softone answered.
+  Buyer details are hidden from the start, and every time they are shown is written to the
+  activity history.
+- Orders: with **Check for the final document now**, on an order's page, you look for the final
+  document in Softone at once, without waiting for the next automatic check.
+- All of this is described in [The queue to Softone](/en/insights/flows/softone/queue/).
+
 ## Version 1.10.0 · 7 October 2026
 
 ### Fixes
