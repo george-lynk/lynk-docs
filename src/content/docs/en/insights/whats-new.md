@@ -19,7 +19,7 @@ anything unless the note says so.
 - Softone: **Softone request and response** shows what Flows sent and what Softone answered.
   Buyer details are hidden from the start, and every time they are shown is written to the
   activity history.
-- Orders: with **Check for the final document now**, on an order's page, you look for the final
+- Orders: with **Check for final now**, on an order's page, you look for the final
   document in Softone at once, without waiting for the next automatic check.
 - All of this is described in [The queue to Softone](/en/insights/flows/softone/queue/).
 

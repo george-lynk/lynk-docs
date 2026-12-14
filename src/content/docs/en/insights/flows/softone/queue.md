@@ -35,12 +35,12 @@ Each **Queue** tab shows only its own channel's orders. The list updates by itse
 
 | Action | Who |
 |---|---|
-| See the queue, the **Send pending** preview and the Softone request and response (with buyer details hidden) | The account owner and team members with the **Orders** permission |
+| See the queue and the Softone request and response (with buyer details hidden) | The account owner and team members with the **Orders** permission |
 | Show the buyer details in the request | The owner and members with the **Orders** permission. Every reveal is recorded |
-| Run the final document check on an order | The owner and members with the **Orders** permission |
+| Run **Check for final now** on an order | The owner and members with the **Orders** permission |
 | Try again, remove, or send every pending order | **The account owner only**, signed in to the app |
 
-A member with the **Orders** permission sees the queue, but the send, try again and remove buttons are disabled. The note reads "You can see the queue. Sending, retrying and removing are for the account owner only, because they create or stop Softone documents."
+A member with the **Orders** permission sees the queue, but the send, try again and remove buttons are disabled. Above the list, the note reads "You can see the queue. Sending, retrying and removing are for the account owner only, because they create or stop Softone documents."
 
 Without the **Orders** permission the tab shows **You cannot see the Softone queue**. Ask the account owner for the permission.
 
@@ -98,12 +98,12 @@ Every failed order shows a line that says **where** the send stopped, and below 
 
 | The line says | What happened | Is there a document in Softone? | What to do |
 |---|---|---|---|
-| **Softone’s answer** · code … | The order reached Softone and Softone refused it. You see Softone's code and message | No. Softone created no document | Fix what the message says and press **Try again** |
+| **Softone’s answer** · code … | The order reached Softone and Softone refused it. You see Softone's message and code, when there are any | No. Softone created no document | Fix what the message says and press **Try again** |
 | **Stopped in Flows** · Never reached Softone | Flows stopped the send before it reached Softone, for example because a setting is missing or an item was not found | No. Nothing was sent | Fix the cause and press **Try again** |
 | **Connection error** · It is not certain whether it reached Softone | The connection dropped or Softone did not answer in time. Flows does not know whether Softone managed to create the document | **Maybe.** You have to check | **Check in Softone first** whether the order has a document. Try again only if it has none |
 
 :::caution[Connection error: check in Softone before you try again]
-After a connection error, the document may already exist in Softone without Flows knowing. Open Softone and look the order up. **If it has a document, do not send it again.** The try-again confirmation reminds you.
+After a connection error, the document may already exist in Softone without Flows knowing. Open Softone and look the order up. **If it has a document, do not send it again.** The row itself says so ("Softone did not answer in time. Before you try again, check in Softone whether the document was created."), and so does the try-again confirmation ("Check in Softone first whether the order has a document. If it has, do not send it again.").
 :::
 
 ### Common causes and their fix
@@ -143,7 +143,7 @@ The row shows where you are ("attempt 2 of 3") and when the next automatic try i
    This step creates one order document in Softone, in the company and the series the confirmation names. Flows cannot delete it. If the line says **Connection error**, check in Softone first that the order does not already have a document.
    :::
 
-   Press **Try again**. When the row's main button is the fix (for example **Map the payment**), **Try again** is in the **⋯** menu. On an order that is being retried automatically, the button says **Try now**.
+   Press **Try again**. When the row's main button is the fix, **Try again** is in the **⋯** menu. On an order that is being retried automatically, the button says **Try now**.
 4. Read the **Try again for …** dialog. It says:
    - which Softone company the order goes to (**Real company** or **Test company**);
    - that **one** order document will be created, and in which series (consumers or businesses); or, if the order already has a document in Softone, that the same document will be updated and no second one is created;
@@ -187,28 +187,30 @@ Removing takes the order out of the queue and out of every automatic or bulk sen
 
 ## Send pending
 
-The **Send pending (12)** button, at the top right of the **Queue to Softone** section, queues every order of the channel that has no document in Softone and is not already waiting. The number on the button is how many there are. The tab also says, for example, "12 orders from Shopify since the Live start have no document and are not in the queue."
+The **Send pending (12)** button, at the top right of the **Queue to Softone** section, queues every order of the channel that has no document in Softone and is not already waiting. The number on the button is how many there are. The tab also says, for example, "12 orders from Shopify since the Live start have no document and are not in the queue. “Send pending” first shows which and what will happen."
 
-The button **sends nothing straight away**. It first opens a preview that shows which orders would be sent and what will happen. **Only the account owner** can send in bulk. Members with the **Orders** permission see the preview, without the confirmation field.
+The button **sends nothing straight away**. It first opens a preview that shows which orders would be sent and what will happen.
 
-The button is disabled when there is no pending order since the Live start.
+**Only the account owner** can send in bulk. For a team member the button does not open the preview, and the line "Only the account owner sends, retries or removes from the Softone queue." is shown. When there is nothing to send, the button says "There is no pending order since the Live start."
 
 ### What the preview shows
 
-The **Send pending to Softone** sheet shows, from top to bottom:
+The **Send pending to Softone** sheet shows the channel and the time of the check under its title ("Shopify → Softone · checked at 10:42"). From top to bottom it shows:
 
-- **The count.** How many orders go into the queue and up to how many new order documents will be created, in which Softone company and in which environment. You issue the final documents yourself, as always.
-- **The split.** How many are consumers and how many are businesses, with the series for each, and how many had failed before and will be retried.
-- **The first orders.** The codes of the five oldest, and how many more follow.
-- **From when.** The channel's Live start date.
+- **The count.** "12 orders go into the queue" and, below, "Up to 12 new order documents will be created in company …. You issue the final documents yourself."
+- **The split.** How many are consumers and how many are businesses, with the series for each, and how many had failed and are retried, for example "9 consumers (series 7020) · 3 businesses (series 7023) · 3 had failed and are retried".
+- **The first orders.** The codes of the oldest ones, and how many more follow ("and 7 more").
+- **From when.** The channel's Live start.
 - **Checks before sending.** The safety checks.
 - **Will not be sent.** The orders that stay out, by reason.
 
-The preview only reads. However many times you open it, nothing changes and nothing is sent.
+While it is being prepared, the sheet says "Checking which orders would be sent, the exclusions and the rules…". The preview only reads. However many times you open it, nothing changes and nothing is sent.
+
+If the preview does not load, the sheet says **The check did not finish** and "Nothing was sent. Try again shortly." Close it and open it again.
 
 ### Only from the Live start
 
-**Send pending** sends only orders **from the channel's Live start date (and time)** onwards. Older orders are never sent from here, however many there are. The preview says how many those are.
+Under **From when**, the sheet says "Only from the Live start:" with its date and time. **Send pending** sends only orders from the channel's Live start onwards. Older orders are never sent from here, however many there are. The sheet says how many those are, for example "The 186 older ones are never sent from here. If you need one, send it on its own from its page."
 
 This keeps the orders you entered by hand before you started with Flows from going to Softone a second time. If you need an older order, send it on its own from its page.
 
@@ -216,79 +218,95 @@ This keeps the orders you entered by hand before you started with Flows from goi
 
 Each check has one of four results: **OK**, **Warning** (sending is allowed, but read the note), **Blocks sending** (nothing is sent until it is fixed) or **Info**.
 
-| Check | OK | Warning | Blocks sending |
-|---|---|---|---|
-| Start date | The channel has a Live start | | No Live start is set, or it cannot be read |
-| Softone connection | Softone is connected, with the company and the environment shown | Softone is not answering now. The orders go into the queue and are sent once it answers | Softone is not connected, or the connection details cannot be read |
-| Rules | There is a series for consumers, a series for businesses and a warehouse | | Something required is missing from the **Rules**. The check names the first missing thing |
-| Payment mappings | | A payment method has no mapping. The check lists the orders that fail again unless you fix it first | |
-| Items | | Orders that failed because an item was not found in Softone. They fail again unless you fix the item | |
-| AADE | | | Info only: how many invoices will be checked at AADE before they are sent |
-| No duplicate documents | Always. Before each send Flows checks again whether the order got a document meanwhile. If so, it is skipped | | |
-| The flow | The channel's flow is on | Sending is paused. The orders go into the queue and leave when the pause ends | The channel's flow is off |
+| Check | What it says | Result |
+|---|---|---|
+| Live start | **No Live start is set** or **The Live start cannot be read**: "Without a start nothing is sent in bulk. Set it first." When the start exists, no row is shown | Blocks sending |
+| Softone connection | **Softone Live connected**, with the company and when it last answered | OK |
+| | **Softone Live is not answering**: "They go into the queue and are sent once it answers again, in order." | Warning |
+| | **Softone is not connected** or **The Softone sign-in details cannot be read**: connect Softone (again). "Nothing is sent until then." | Blocks sending |
+| Rules | **Rules complete**, with the series for consumers and businesses and the warehouse | OK |
+| | **Rules incomplete**: "One setting in the Rules is missing or not valid. Nothing is sent until you fix it." When there are more, it says how many | Blocks sending |
+| Payments | **Payment mappings**: which payment methods have no mapping and which orders had failed because of it. "They fail again unless you fix it first." | Warning |
+| Items | **Items**: "None had failed for an item not found in Softone." | OK |
+| | **Items**: which orders have an item not found in Softone. "They fail again unless you fix it first." | Warning |
+| AADE | **AADE**: how many invoices are checked at AADE before sending. "If the details do not match, they wait for you." | Info |
+| Duplicates | **No duplicate documents**: "Before each send Flows checks again whether the order got a document meanwhile. If so, it is skipped." | OK, always |
+| The flow | **The Shopify → Softone flow is on**: "They go out at once, in order, after the ones already waiting." | OK |
+| | **Sending is paused**: an unpaid subscription, or a pause by the Flows team. The orders go into the queue and leave when the pause ends | Warning |
+| | **The Shopify → Softone flow is off**: "Switch it on first. Nothing is sent while it is off." | Blocks sending |
 
-Where there is a fix inside Flows, the check has a button that takes you there, for example **Map** or **Fix**.
+Where there is a fix inside Flows, the check has a button that takes you there: **Map** on payments, **See the items** on items and **Fix** on the others.
 
-**When a check blocks sending**, the sheet says "Nothing can be sent. Fix the check that blocks sending first." and shows no confirmation field. Fix the problem and open **Send pending** again.
+**When a check blocks sending**, the count says "orders are waiting, but cannot be sent yet" and the bottom of the sheet says "Nothing can be sent. Fix the check that blocks sending first." No confirmation field is shown. Fix the problem and open **Send pending** again.
 
 ### When Softone is down or sending is paused
 
 **Send pending** stays available in both cases. The matching check shows a **Warning**, not a block:
 
-- **Softone is not answering:** the orders go into the queue and are sent, in order, as soon as Softone answers again.
-- **Sending is paused** (an unpaid subscription, or a pause by the Flows team): the orders go into the queue and wait. They go out automatically when sending starts again.
+- **Softone Live is not answering:** the orders go into the queue and are sent, in order, as soon as Softone answers again.
+- **Sending is paused:** with an unpaid subscription it says "The subscription is unpaid. They go into the queue and leave once it is paid." With a pause by the Flows team it says "The Flows team paused it for now. They go into the queue and leave once sending starts again."
 
 In both cases no document is created until the orders are actually sent. If you don't want orders left waiting, close the sheet and send them later.
 
 ### Will not be sent
 
-The **Will not be sent** section counts the channel's orders that have no document but stay out of the bulk send. Each order counts under one reason only. Reasons with zero orders are shown together on one line.
+The **Will not be sent** section counts the channel's orders that have no document but stay out of the bulk send. Each order counts under one reason only. Reasons with zero orders are not listed one by one; at the end it says, for example, "And 2 reasons with no orders."
 
-| Reason | Why it stays out | How to send it, if you need it |
+| Reason | What it says next to it | How to send it, if you need it |
 |---|---|---|
-| **Before the Live start** | Never sent in bulk | One by one, from the order's page |
-| **Excluded by you** | Stay out until you bring them back | Bring the order back from its page |
-| **Removed from the queue** | You removed them from the queue. A bulk send does not bring them back | One by one, from the order's page |
-| **Waiting for a manual send** | You chose to send them yourself | One by one, from the order's page |
-| **Waiting for an AADE decision** | The invoice details were not verified and the order is waiting for your decision | Open the order and decide |
-| **Without a verified Shopify signature** | The order came from Shopify without a verified signature and is waiting for a check | Check the order in Shopify and send it from its page |
-| **Already in the queue** | Already waiting or sending. They are not added twice | Nothing |
-| **Another reason** | Orders Flows does not send to Softone: cancelled or returned, test, duplicate, orders from the history imported at connection, or a customer type the channel's **Rules** leave out | Open the order to see the reason |
+| **Before the Live start** | never sent in bulk | One by one, from the order's page |
+| **Excluded by you** | stay out until you bring them back | Bring the order back from its page |
+| **Removed from the queue** | you send them one by one, when you choose | One by one, from the order's page |
+| **Waiting for a manual send** | you chose to send them by hand | One by one, from the order's page |
+| **Waiting for an AADE decision** | the invoice details were not verified | Open the order and decide |
+| **Without a verified Shopify signature** | waiting for a check | Check the order in Shopify and send it from its page |
+| **Already in the queue** | not added twice | Nothing |
+| **Another reason** | history, test orders, cancelled ones or buyers the channel does not send | Open the order to see the reason |
 
-**View** next to each reason opens its orders.
+**See** next to a reason opens its orders.
 
 The count to be sent plus the orders that **will not be sent** is every order of the channel without a document. If an order you expected is missing, you will find it under one of these reasons.
 
 ### Sending
 
 1. On the **Queue** tab, press **Send pending (…)**.
-2. Check the count, the Softone company and environment, the series and the date under **From when**.
+2. Check the count, the Softone company, the series and the date under **From when**.
 3. Read the **Checks before sending**. Fix anything marked **Warning** if you don't want those orders to fail again.
 4. Look at **Will not be sent**, so you know which orders stay out.
 5. :::caution[Creates documents in bulk]
-   This step creates one order document in Softone for every order in the preview, in the company and the environment the sheet names. Flows cannot delete them. If anything is not right, press **Cancel**.
+   This step creates one order document in Softone for every order in the preview, in the company the sheet names and in the environment the button names (Live or Demo). Flows cannot delete them. If anything is not right, press **Cancel**.
    :::
 
-   In the **To confirm, type …** field, type the number the sheet shows. The number is how many documents will be created.
-6. Press **Send … to Live**. The button is enabled only when the number you typed is right.
+   In the **To confirm, type 12** field, type the number the sheet shows. Below it says "The number is how many documents will be created." If you type another number, it says "The number does not match. Type 12."
+6. Press **Send 12 to Live**. The button is enabled only when the number you typed is right. When the active environment is Demo, the button says **Send 12 to Demo**.
 
-The orders go into the queue, after the ones already waiting, and are sent in order. The message says how many were queued. Any that fail show on the **Queue** tab, with their cause.
+The orders go into the queue, after the ones already waiting. The message says "12 queued" and "They go out in order. Any that fail show here."
 
-If some orders changed at the moment of sending (for example you excluded them in another window), the message has a second line saying how many were not queued and why.
+If some orders changed at the moment of sending (for example you excluded them in another window), the message says how many were not queued and why, for example "2 changed meanwhile and were not queued: 1 already with a document, 1 excluded." If none was queued, it says "None was queued".
 
 ### If the count changed
 
 While the sheet is open, a new order can arrive or one of the waiting ones can be sent. When you press the button, Flows counts again. If the count differs from the number you typed:
 
 - **nothing is sent**;
-- the sheet stays open and says "The count changed to … while this was open. Nothing was sent. Check again and type …";
+- the sheet stays open and says "The count changed to 13 while this was open. Nothing was sent. Check again and type 13.";
 - you check the preview again, type the new number and press the button again.
 
 That way you always confirm exactly how many documents will be created.
 
 ### Limit of 2,000 orders per send
 
-One send queues up to **2,000** orders. If there are more pending, nothing is sent and Flows asks you to send them in parts. Send them in smaller groups from the **Orders** page, by selecting orders, and open **Send pending** again once fewer than 2,000 are left.
+One send queues up to **2,000** orders. If there are more pending, the sheet has no confirmation field and says, for example:
+
+"There are 2,431, more than 2,000 per send. Nothing was sent. Send them in parts from Orders."
+
+Next to it is the link **Open the orders**, which opens the channel's orders without a document on the **Orders** page. Send them in parts from there. Once 2,000 or fewer are left, **Send pending** works again.
+
+### When there is nothing to send
+
+If no order is left to send, the sheet has no confirmation field and says "There is no pending order since the Live start." The **Will not be sent** section shows why the orders without a document stay out.
+
+<span id="viewer"></span>
 
 ## Softone request and response
 
@@ -297,21 +315,27 @@ For each order, Flows keeps the last request it sent to Softone and the response
 You open it from two places:
 
 - on the **Queue** tab, from the **⋯** menu of a failed order, with **Softone request and response**;
-- on the order's page, in the **Technical details** section, with **View**.
+- on the order's page, under **Technical details**, on the **Softone request and response** row, with **View**. The row says "last send: …" or "last attempt: error".
+
+It needs the **Orders** permission. Without it the sheet says **You have no access here**.
 
 The sheet has these tabs:
 
 | Tab | What it shows |
 |---|---|
-| **Request** | What Flows sent to Softone for the order |
-| **Response** | What Softone answered: the document it created, or the error. When Softone answers with an error it creates no document, so there is no half-made document to clean up |
-| **Customer (VAT lookup)** | Business orders only: looking the customer up, or creating it, in Softone by VAT number (ΑΦΜ) |
+| **Request** | What Flows sent to Softone for the order, and when ("What Flows sent, …") |
+| **Response** | What Softone answered. **Created** or **Updated**, with the document id; or **Error**: "Softone created no document. There is no half-made document to clean up." If no response was kept, it says **No response** |
+| **Customer (VAT lookup)** | Business orders only: looking the customer up in Softone by VAT number (ΑΦΜ), with the result **Found** or **Not found** |
+| **Customer (created)** | Only when Flows created a new customer in Softone for the order |
 
-If the send **stopped in Flows**, the sheet says **Nothing was sent to Softone**, with the cause. There is no request or response to see, because nothing left for Softone.
+Two cases with no request:
+
+- **Nothing was sent to Softone**: "The last send stopped in Flows before it reached Softone. There is no request or response."
+- **No stored request**: "No Softone request or response was kept for this order."
 
 ### Buyer details are hidden
 
-The request to Softone holds the buyer's name, address, phone and email, because the document needs them. In the sheet they are **hidden from the start**:
+The request to Softone holds the buyer's name, address, phone and email, because the document needs them. In the sheet they are **hidden from the start**. The sheet says "Buyer details are hidden. Every reveal is written to the activity history. Connection keys are never stored."
 
 | Detail | How it looks |
 |---|---|
@@ -321,8 +345,11 @@ The request to Softone holds the buyer's name, address, phone and email, because
 | Phone | `69•• ••• •78` |
 | Email | `m***@example.gr` |
 | The buyer's notes and any other field with buyer data | `•••` |
+| Softone's error text | `•••`, because Softone may repeat buyer details in it |
 
 Item codes, series, quantities, prices, VAT and amounts show as they are, because those are what you need to find a mistake.
+
+**Softone's error text is hidden until you show the details.** The **Response** tab shows that there was an error, but you read the exact text with **Show buyer details**. The cause in plain words is always on the order's row in the **Queue**.
 
 **A business's VAT number (ΑΦΜ) is shown.** You need it to check the customer lookup in Softone. A consumer's VAT number is hidden.
 
@@ -332,50 +359,56 @@ Item codes, series, quantities, prices, VAT and amounts show as they are, becaus
 
 If you need the real details to solve a problem, press **Show buyer details**.
 
-- You need the **Orders** permission and to be signed in to the app.
-- **Every reveal is written to the account's activity history**: who saw the details, when and for which order. The account owner can review it.
-- If the reveal cannot be recorded, the details are not shown. Try again shortly.
+- The button exists only for people with the **Orders** permission. Without it no button is shown and the sheet says "Buyer details are hidden. Connection keys are never stored."
+- You have to be signed in to the app. If your account needs two-step sign-in and you have not set it up, it says "Set up two-step sign-in on your account first. The details stay hidden."
+- **Every reveal is written to the account's activity history**, with your name and the order. The sheet confirms it: "Buyer details are shown. The activity history now says you viewed them for …".
+- If the reveal cannot be recorded, the details are not shown: "They were not shown. The reveal could not be written to the activity history, so the details stay hidden. Try again shortly."
 - **Hide buyer details**, or closing the sheet, hides them again.
-- **Copy** always copies the text with the details hidden, even after you have shown them. So you can send it to support or to your Softone partner without personal data.
+- **Copy** always copies the text with the details hidden, even after you have shown them: "Buyer details stay hidden in the copy too." So you can send it to support or to your Softone partner without personal data.
 
 ### What Flows keeps and for how long
 
-- **The last attempt only.** Each new send of the order replaces the previous request and response. There is no history of earlier attempts.
-- **For 90 days, by design.** The sheet says "We keep each order’s last request and response for 90 days."
+- **The last attempt only.** The sheet says "We keep only the last request and response of each order." Each new send of the order replaces the previous request and response. There is no history of earlier attempts.
+- **The plan is to keep them for 90 days.** The sheet gives no time limit, because the clean-up is not active yet.
 
 :::note[The clean-up after 90 days is not active yet]
-The automatic clean-up of requests and responses older than 90 days **has not been switched on yet**. Until it is, stored requests and responses stay beyond 90 days. This page will be updated when it is switched on. From then on, for an order older than 90 days the sheet will have no request or response to show. The document in Softone and the order in Flows are not affected.
+The automatic clean-up of requests and responses older than 90 days **has not been switched on yet**. Until it is, stored requests and responses stay beyond 90 days. This page will be updated when it is switched on. From then on, for an order older than 90 days the sheet will say **No stored request**. The document in Softone and the order in Flows are not affected.
 :::
 
 ## Checking for the final document
 
-When an order has an order document in Softone and is waiting for its final document (receipt or invoice), Flows looks for it by itself at regular intervals. With **Check for the final document now**, on the order's page, you look for it at once, without waiting for the next automatic check.
+When an order has an order document in Softone and is waiting for its final document (receipt or invoice), Flows looks for it by itself at regular intervals. With **Check for final now**, on the order's page, you look for it at once, without waiting for the next automatic check.
 
 The check only reads from Softone. **It issues no document and changes none.** That is why a team member with the **Orders** permission can run it too.
 
 1. Open the order from the **Orders** page.
-2. Press **Check for the final document now**. The button says "Checking Softone…" while the check runs, usually a few seconds.
-3. Read the result below the button.
+2. Press **Check for final now**. The button says "Checking Softone…" while the check runs, usually a few seconds.
+3. Read the result on the line below the actions.
 
-| Result | What it means | What to do |
+| Result | What it says | What to do |
 |---|---|---|
-| **Final document found** | The final document was found in Softone and linked to the order. You see its number and its ΜΑΡΚ, when it has one. The document card, the timeline and the order's stage update. What follows (for example delivering the PDF) happens as in the automatic check | Nothing |
-| **There is no final document yet** | Softone was read completely and has no final document for the order. The message gives the time of the **next automatic check** | Issue the final document in Softone. Flows finds it by itself at the next check, or press the button again |
-| **The check did not run** | Softone did not answer or the search was not completed, so Flows cannot tell whether a final document exists. **Nothing changed** on the order | Press again shortly. The automatic check carries on as usual |
+| Found | "Final document … found. MARK …. Flows saved it." If no ΜΑΡΚ has been given yet: "Flows saved it. It has no MARK yet." The document card, the timeline and the order's stage update. What follows (for example delivering the PDF) happens as in the automatic check. You see the same if the order already had a final document | Nothing |
+| Not yet | "There is no final document yet for …. Once you issue it in Softone, Flows finds it by itself; next check at …." Softone was read completely and has no final document for the order. The time is the **next automatic check**; if the automatic check does not follow the order, no time is given | Issue the final document in Softone. Flows finds it by itself at the next check, or press the button again |
+| Error | "The check did not run." and the cause, usually "Softone did not answer, or its answer could not be read whole." or "A setting for this channel’s final documents is missing or no longer holds." Then "Nothing changed. Press again shortly." | Press again shortly. If it names a setting, check the channel's final document settings. The automatic check carries on as usual |
 
 If you press the button twice, one check runs.
 
+Two rarer error messages do not say "Nothing changed":
+
+- "The check did not run. Softone says the order document … no longer exists. The final document’s delivery was marked as failed." The order document was deleted in Softone. Check it in Softone before you send the order again.
+- "The check was cut short. It stopped before it finished. See the order’s status below and press again if needed." See first whether the order got a final document and, if not, press again.
+
 ### When the check does not run
 
-Flows refuses the check, without asking Softone, in these cases:
+Flows refuses the check, without asking Softone, and says "The check did not start." with the cause:
 
-| Case | Why | What to do |
+| The message says | Why | What to do |
 |---|---|---|
-| **Document delivery is paused** | The Flows team has paused looking for and delivering final documents for now, for example for maintenance. While the pause lasts, the automatic check does not run either | Try again when the pause is over. The automatic checks start again by themselves |
-| **The order is not verified** | The order came from Shopify without a verified signature and is held for a check. Flows delivers no documents for such orders | Check the order in Shopify first |
-| The order has no document in Softone yet | There is no order document whose final document could be looked for | Send the order to Softone first |
-| The order already has a final document | There is nothing to look for. Flows shows you the final document it has | Nothing |
-| Document delivery is off for the channel, or its settings cannot be read | The check follows the channel's settings | Check the channel's final document settings |
+| "Document delivery is paused for maintenance. Try again when it is over." | The Flows team has paused looking for and delivering final documents for now. While the pause lasts, the automatic check does not run either | Try again when the pause is over. The automatic checks start again by themselves |
+| "The order is on hold because the signature it arrived with was not verified. Until it is checked, no final document is looked up for it." | The order arrived without a verified signature and is held for a check. Flows delivers no documents for such orders | Check the order in its channel first |
+| "The order has no Softone document yet." | There is no order document whose final document could be looked for | Send the order to Softone first |
+| "A setting for this channel’s final documents is missing or no longer holds." | Document delivery is off for the channel, or its settings cannot be read | Check the channel's final document settings |
+| "It needs the “Orders” permission." | You do not have the permission | Ask the account owner for it |
 
 ## If something goes wrong
 
@@ -383,9 +416,9 @@ Flows refuses the check, without asking Softone, in these cases:
 
 **"You cannot see the Softone queue"**: the queue shows orders with buyer details and needs the **Orders** permission. Ask the account owner for it.
 
-**The Remove, Try again and Send pending buttons are disabled**: you are a team member. Only the account owner can do these, because they create or stop Softone documents.
+**The Remove, Try again and Send pending buttons do not work**: you are a team member. Only the account owner can do these, because they create or stop Softone documents.
 
-**The Send pending button is disabled for the owner**: there is no pending order since the Live start. If you expected some, check the channel's Live start date.
+**The Send pending button says "There is no pending order since the Live start."**: there is no pending order since the Live start. If you expected some, check the channel's Live start date.
 
 **An order is not in the Send pending count**: look at the **Will not be sent** section of the preview. The order is under one of the reasons: before the Live start, excluded, removed from the queue, waiting for a manual send, waiting for an AADE decision, without a verified signature, already in the queue, or another reason.
 
@@ -405,10 +438,16 @@ Flows refuses the check, without asking Softone, in these cases:
 
 **You removed an order by mistake**: open the order and send it from its page. It will not come back by itself.
 
+**"Set up two-step sign-in on your account first. Nothing was sent."**: your account needs two-step sign-in for the bulk send. Set it up and open **Send pending** again.
+
+**"Sending the pending orders was not confirmed"**: Flows got no answer, so it does not know whether the orders were queued. Look at the list before you try again. No order is queued twice.
+
+**"There are …, more than 2,000 per send."**: nothing was sent. See [Limit of 2,000 orders per send](#limit-of-2000-orders-per-send).
+
 **"The count changed to … while this was open."**: nothing was sent. Check the preview again and type the new number. See [If the count changed](#if-the-count-changed).
 
-**The request shows "•••" where you need a value**: it is a buyer detail. Press **Show buyer details**. The reveal is written to the activity history.
+**The request or the response shows "•••" where you need a value**: it is a buyer detail, or Softone's error text. Press **Show buyer details**. The reveal is written to the activity history.
 
-**The final document check says "There is no final document yet", but you issued it**: check that the final document was issued in a series you have set as a final document series for the channel. Then press the button again.
+**Check for final now says "There is no final document yet for …", but you issued it**: check that the final document was issued in a series you have set as a final document series for the channel. Then press the button again.
 
 For Softone's error messages, see also [Softone sending errors](/en/insights/troubleshooting/softone-document-errors/).
