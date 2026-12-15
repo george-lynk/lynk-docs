@@ -25,6 +25,8 @@ The setup guide asks everything the first order document in Softone depends on. 
 
 If Softone doesn't allow the company for the user, you see "The user signed in, but Softone doesn't allow them in this company or branch". Choose another one, or ask your partner for the permission. Under **Advanced** you can type the codes and the login profile (REFID).
 
+If you change the Softone address (the scheme, the host name or the port) and leave the password field empty, a line appears under the field: "The address changed. Enter the user's password again." Type the password again and select **Connect and check**: Lynk never sends the saved password to a new address unless you type it yourself. If you change only the user or the company, the saved password is kept.
+
 ## The rules questions
 
 The questions open one at a time, for each channel. Where Lynk finds only one matching choice in your lists, it suggests it; the suggestion is saved only when you select **Next question**. Each question also has **Advanced**, with the settings Lynk already uses.
