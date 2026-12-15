@@ -47,6 +47,17 @@ export default defineConfig({
 			plugins: [
 				starlightLinksValidator({
 					errorOnInconsistentLocale: true,
+					// Links to pages and anchors that are still on open docs PRs (#53: couriers,
+					// #54: the order page and the relay rules). Remove each line when its PR is
+					// merged, so the links are validated again.
+					exclude: [
+						'/insights/connections/couriers-shopify/',
+						'/en/insights/connections/couriers-shopify/',
+						'/insights/orders/order-detail/#shipment',
+						'/en/insights/orders/order-detail/#shipment',
+						'/insights/channels/order-relay/#new-version-rules',
+						'/en/insights/channels/order-relay/#new-version-rules',
+					],
 				}),
 				// Each Lynk product is one topic. See CONTRIBUTING.md, "Adding a product topic".
 				starlightSidebarTopics(
