@@ -7,6 +7,18 @@ The changes in Lynk Insights that matter to you, newest first. Each version is s
 **New**, **Improvements** and **Fixes**. Updates apply automatically; you don't need to do
 anything unless the note says so.
 
+## Version 2.0.0 · D Month YYYY
+
+### New
+
+- Shopify: under **Connections** > **Shopify** > **Settings**, the account owner can pause new
+  orders from Shopify with the **Receive new orders** switch. While paused, orders Shopify sends
+  are not stored in Flows and not sent to Softone, and Shopify does not send them again when you
+  turn the switch back on.
+- Shopify: on the same tab, the **Missing payment methods** card fills in the payment method of
+  Shopify orders stored without one. It only reads from Shopify; nothing in your store changes.
+- Both are described in [Shopify: connection settings](/en/insights/connections/shopify/).
+
 ## Version 1.10.0 · 7 October 2026
 
 ### Fixes
