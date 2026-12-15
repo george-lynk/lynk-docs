@@ -23,5 +23,6 @@ In the order we recommend:
 - [Shopflix](/en/insights/channels/shopflix/): connecting the account and the portal session for commissions.
 - [OpenCart](/en/insights/channels/opencart/): the Lynk script, sending and importing orders.
 - [Order relay](/en/insights/channels/order-relay/): marketplace orders in Shopify or OpenCart.
+- [Skroutz tracking number and voucher in Shopify](/en/insights/channels/skroutz-shipment-shopify/): in the new version, the courier, tracking number and voucher link on the Shopify order.
 
 To send each channel's orders to Softone, see [Softone ERP](/en/insights/softone/).

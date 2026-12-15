@@ -7,6 +7,28 @@ The changes in Lynk Insights that matter to you, newest first. Each version is s
 **New**, **Improvements** and **Fixes**. Updates apply automatically; you don't need to do
 anything unless the note says so.
 
+## Version 2.0.0 · D Month YYYY
+
+### New
+
+- Couriers: once you have connected ACS or BOX NOW, Flows can update the order in Shopify for
+  you. With **Mark paid in Shopify when the COD is collected** the order is marked paid, and
+  with **Shipment status on the Shopify order** the parcel's status is written on its
+  fulfilment. The switches are in each courier's **Automations in Shopify** card and stay off
+  until you turn them on. See
+  [Courier automations in Shopify](/en/insights/connections/couriers-shopify/).
+- Orders: a Skroutz order shows its courier, tracking number and the **Open voucher (PDF)** link
+  in the **Shipment** section. When you open the voucher, Skroutz marks the order as ready for
+  dispatch. Shopflix orders show no tracking number or voucher, because Shopflix doesn't give
+  them. See [The order](/en/insights/orders/order-detail/#shipment).
+- Skroutz and Shopify: the Skroutz tracking number is kept up to date on the fulfilment of the
+  order Flows created in Shopify, and the voucher link is added to its note. See
+  [Skroutz tracking number and voucher in Shopify](/en/insights/channels/skroutz-shipment-shopify/).
+- Marketplaces: the **Rules** tab of the relay to Shopify shows which settings are applied. For
+  now the **Which orders** card is applied; the others are marked **Soon** and can't be changed.
+  Values you had saved are not lost. See
+  [Order relay](/en/insights/channels/order-relay/#new-version-rules).
+
 ## Version 1.10.0 · 7 October 2026
 
 ### Fixes

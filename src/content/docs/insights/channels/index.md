@@ -23,5 +23,6 @@ sidebar:
 - [Shopflix](/insights/channels/shopflix/): σύνδεση του λογαριασμού και συνεδρία του portal για τις προμήθειες.
 - [OpenCart](/insights/channels/opencart/): το script της Lynk, αποστολή και εισαγωγή παραγγελιών.
 - [Προώθηση παραγγελιών](/insights/channels/order-relay/): οι παραγγελίες των marketplaces στο Shopify ή στο OpenCart.
+- [Αριθμός αποστολής και voucher του Skroutz στο Shopify](/insights/channels/skroutz-shipment-shopify/): στη νέα έκδοση, η courier, ο αριθμός αποστολής και ο σύνδεσμος του voucher στην παραγγελία Shopify.
 
 Για να στέλνονται οι παραγγελίες κάθε καναλιού στο Softone, δείτε [Softone ERP](/insights/softone/).
