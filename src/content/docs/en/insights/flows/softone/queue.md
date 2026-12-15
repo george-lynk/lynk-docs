@@ -191,7 +191,27 @@ The **Send pending (12)** button, at the top right of the **Queue to Softone** s
 
 The button **sends nothing straight away**. It first opens a preview that shows which orders would be sent and what will happen.
 
-**Only the account owner** can send in bulk. For a team member the button does not open the preview, and the line "Only the account owner sends, retries or removes from the Softone queue." is shown. When there is nothing to send, the button says "There is no pending order since the Live start."
+**Only the account owner** can send in bulk. For a team member the button does not open the preview. The same goes when there is nothing to send. See [Why the button is unavailable](#send-unavailable).
+
+<span id="send-unavailable"></span>
+
+### Why the button is unavailable
+
+When there are orders to send, the owner's button always opens the preview, even if the flow is off or Softone is not answering. In those cases the [Checks before sending](#checks-before-sending) say what is in the way.
+
+The button is unavailable when you are a team member, or when there is nothing to send. Press it: one line with the reason appears under the list.
+
+If Flows cannot count the pending orders, the button says **Send pending (—)** instead of a number. When the count is not known it never says "(0)".
+
+The line gives one reason, the first one in the table's order that applies:
+
+| The line says | When | What to do |
+|---|---|---|
+| "Only the account owner sends, retries or removes from the Softone queue." | You are a team member. You see it even when there are orders to send | Ask the account owner to send them |
+| "You haven’t connected Softone" | Softone is not connected | Connect Softone and open the **Queue** tab again |
+| "The flow is not switched on yet, so no order counts as pending. Switch it on first." | The channel's flow has never been switched on. Its switch says **Not switched on yet** | Switch the flow on with its switch. Orders count as pending from the Live start onwards |
+| "We cannot tell right now how many orders are pending: the flow’s Live start is missing or cannot be read, or the count failed. Try again shortly." | The count is not known. The button says **Send pending (—)** | Try again shortly. If the line stays, check the channel's Live start |
+| "There is no pending order since the Live start." | The count is known and it is zero. The button says **Send pending (0)** | Nothing. If you expected some, check the channel's Live start |
 
 ### What the preview shows
 
@@ -418,7 +438,7 @@ Flows refuses the check, without asking Softone, and says "The check did not sta
 
 **The Remove, Try again and Send pending buttons do not work**: you are a team member. Only the account owner can do these, because they create or stop Softone documents.
 
-**The Send pending button says "There is no pending order since the Live start."**: there is no pending order since the Live start. If you expected some, check the channel's Live start date.
+**The Send pending button does not open the preview, or says "(—)"**: press it and read the line that appears under the list. Every reason and its fix is in [Why the button is unavailable](#send-unavailable).
 
 **An order is not in the Send pending count**: look at the **Will not be sent** section of the preview. The order is under one of the reasons: before the Live start, excluded, removed from the queue, waiting for a manual send, waiting for an AADE decision, without a verified signature, already in the queue, or another reason.
 
